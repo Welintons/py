@@ -1,8 +1,8 @@
 {
   "name": "WS BASE",
   "version": "1.0.0",
-  "repository": "https://github.com/Welintons/py",
-  "project": "WS-BASE",
+  "package": "br.com.ws.base",
+  "repository": "https://raw.githubusercontent.com/Welintons/py/main/WS-BASE",
   "features": {
     "notifications": true,
     "remote_config": true,
@@ -11,8 +11,8 @@
     "modules": true
   },
   "assets": {
-    "icon": "WS-BASE/assets/icon.png",
-    "logo": "WS-BASE/assets/logo.png"
+    "icon": "assets/icon.png",
+    "logo": "assets/logo.png"
   },
-  "interface": "WS-BASE/interface/index.html"
+  "interface": "interface/index.html"
 }
