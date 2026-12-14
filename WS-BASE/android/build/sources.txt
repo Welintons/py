@@ -1,0 +1,2 @@
+/data/data/com.termux/files/home/py/WS-BASE/android/app/src/main/java/br/com/ws/base/MainActivity.java
+/data/data/com.termux/files/home/py/WS-BASE/android/build/gen/br/com/ws/base/R.java
