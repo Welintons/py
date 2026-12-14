@@ -1,69 +1,221 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080B12">
-<title>WS BASE</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML Demo - Página Moderna</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --border: #e2e8f0;
+    }
 
-<style>
-*{box-sizing:border-box}
-body{
-    margin:0;
-    min-height:100vh;
-    background:#080B12;
-    color:#eef5ff;
-    font-family:Arial,sans-serif;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:24px
-}
-main{
-    width:100%;
-    max-width:420px;
-    padding:30px;
-    border:1px solid #1d3045;
-    border-radius:22px;
-    background:#101927
-}
-.logo{
-    width:58px;height:58px;
-    display:grid;place-items:center;
-    background:#00D9FF;
-    color:#080B12;
-    font-weight:bold;
-    font-size:23px;
-    border-radius:16px
-}
-h1{margin:24px 0 5px;font-size:27px}
-p{color:#91a3b9;line-height:1.5}
-button{
-    width:100%;
-    padding:15px;
-    margin-top:22px;
-    border:0;
-    border-radius:12px;
-    background:#00D9FF;
-    color:#080B12;
-    font-weight:bold;
-    font-size:15px
-}
-small{display:block;margin-top:25px;color:#62758d}
-</style>
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s, color 0.25s;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 8%;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 0.6rem 1.1rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 4.5rem 8% 3rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem 8% 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .interactive-box {
+      max-width: 600px;
+      margin: 0 auto 4rem;
+      padding: 2rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .counter-display {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 1rem 0;
+      color: var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
-
 <body>
-<main>
-    <div class="logo">WS</div>
-    <h1>WS BASE</h1>
-    <p>Application Runtime<br>Núcleo inicializado.</p>
 
-    <button onclick="WSBase.notify('WS BASE','Notificação nativa funcionando.')">
-        TESTAR NOTIFICAÇÃO
-    </button>
+  <header>
+    <div class="logo">DemoHTML</div>
+    <button class="btn-outline" id="themeToggle">Alternar Tema</button>
+  </header>
 
-    <small>WS BASE • Runtime 1.0</small>
-</main>
+  <main>
+    <section class="hero">
+      <h1>Página HTML de Demonstração</h1>
+      <p>Um exemplo limpo, responsivo e interativo combinando HTML5 semântico, CSS moderno com variáveis e JavaScript puro.</p>
+      <button class="btn-primary" onclick="alert('Olá! Este é um alerta interativo.')">Testar Ação</button>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Layout Responsivo</h3>
+        <p>Construído com CSS Grid para se adaptar automaticamente a telas de celulares, tablets e desktops.</p>
+      </div>
+      <div class="card">
+        <h3>Modo Claro e Escuro</h3>
+        <p>Usa variáveis CSS nativas para alternar temas instantaneamente com um clique no topo da página.</p>
+      </div>
+      <div class="card">
+        <h3>Zero Dependências</h3>
+        <p>Tudo contido em um único arquivo leve, sem necessidade de frameworks ou bibliotecas externas.</p>
+      </div>
+    </section>
+
+    <section class="interactive-box">
+      <h2>Contador Interativo</h2>
+      <div class="counter-display" id="counter">0</div>
+      <div style="display: flex; gap: 0.75rem; justify-content: center;">
+        <button class="btn-outline" onclick="updateCounter(-1)">- Diminuir</button>
+        <button class="btn-outline" onclick="updateCounter(0)">Zerar</button>
+        <button class="btn-primary" onclick="updateCounter(1)">+ Aumentar</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 DemoHTML. Criado para testes rápidos.
+  </footer>
+
+  <script>
+    // Alternância de tema
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+    });
+
+    // Lógica do contador
+    let count = 0;
+    const counterDisplay = document.getElementById('counter');
+
+    function updateCounter(change) {
+      count = change === 0 ? 0 : count + change;
+      counterDisplay.textContent = count;
+    }
+  </script>
+
 </body>
 </html>
