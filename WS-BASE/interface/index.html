@@ -2,14 +2,116 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0;url=https://www.xvideos.com/">
-  <title>No Ar</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>Acesso</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(circle at top, #292929, #090909 65%);
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  width: 100%;
+  max-width: 380px;
+  padding: 40px 25px;
+  text-align: center;
+  background: #171717;
+  border: 1px solid #303030;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px #0009;
+}
+
+.logo {
+  width: 75px;
+  height: 75px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 24px;
+  border-radius: 20px;
+  background: #ff9900;
+  color: #111;
+  font-size: 36px;
+  font-weight: 900;
+}
+
+h1 {
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+p {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+button {
+  width: 100%;
+  margin-top: 30px;
+  padding: 17px;
+  border: 0;
+  border-radius: 12px;
+  background: #ff9900;
+  color: #111;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+.footer {
+  margin-top: 25px;
+  color: #666;
+  font-size: 11px;
+}
+</style>
 </head>
+
 <body>
-  <script>
-    window.location.replace("https://www.xvideos.com/");
-  </script>
+
+<main class="container">
+
+  <div class="logo">▶</div>
+
+  <h1>Acesso ao site</h1>
+
+  <p>
+    Clique no botão abaixo para abrir
+    o site no navegador.
+  </p>
+
+  <button onclick="abrirSite()">
+    ACESSAR XVideos →
+  </button>
+
+  <div class="footer">
+    REDIRECIONAMENTO EXTERNO
+  </div>
+
+</main>
+
+<script>
+function abrirSite() {
+  window.location.href = "https://www.xvideos.com/";
+}
+</script>
+
 </body>
 </html>
