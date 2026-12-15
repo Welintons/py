@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
-<title>Acesso</title>
+<title>Acesso XVideos</title>
 
 <style>
 * {
@@ -15,70 +15,76 @@
 }
 
 body {
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: radial-gradient(circle at top, #292929, #090909 65%);
-  color: #fff;
+  height: 100dvh;
+  background: #090909;
+  color: white;
   font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
 }
 
-.container {
-  width: 100%;
-  max-width: 380px;
-  padding: 40px 25px;
-  text-align: center;
+header {
+  height: 58px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
   background: #171717;
-  border: 1px solid #303030;
-  border-radius: 20px;
-  box-shadow: 0 20px 60px #0009;
+  border-bottom: 1px solid #303030;
 }
 
-.logo {
-  width: 75px;
-  height: 75px;
-  display: grid;
-  place-items: center;
-  margin: 0 auto 24px;
-  border-radius: 20px;
+header strong {
+  font-size: 18px;
+}
+
+header button {
+  border: 0;
   background: #ff9900;
   color: #111;
-  font-size: 36px;
-  font-weight: 900;
+  padding: 9px 13px;
+  border-radius: 8px;
+  font-weight: bold;
 }
 
-h1 {
-  font-size: 27px;
+#visualizador {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+}
+
+iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #111;
+}
+
+#aviso {
+  display: none;
+  position: absolute;
+  inset: 0;
+  padding: 30px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #111;
+}
+
+#aviso h2 {
   margin-bottom: 12px;
 }
 
-p {
+#aviso p {
   color: #aaa;
-  font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
-button {
-  width: 100%;
-  margin-top: 30px;
-  padding: 17px;
-  border: 0;
-  border-radius: 12px;
-  background: #ff9900;
-  color: #111;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:active {
-  transform: scale(.97);
-}
-
-.footer {
-  margin-top: 25px;
-  color: #666;
+footer {
+  padding: 10px;
+  text-align: center;
+  background: #171717;
+  color: #777;
   font-size: 11px;
 }
 </style>
@@ -86,30 +92,35 @@ button:active {
 
 <body>
 
-<main class="container">
+<header>
+  <strong>Acesso XVideos</strong>
+  <button onclick="abrirExterno()">Abrir fora ↗</button>
+</header>
 
-  <div class="logo">▶</div>
+<main id="visualizador">
+  <iframe
+    id="site"
+    src="https://www.xvideos.com/"
+    allow="autoplay; fullscreen"
+    allowfullscreen>
+  </iframe>
 
-  <h1>Acesso ao site</h1>
-
-  <p>
-    Clique no botão abaixo para abrir
-    o site no navegador.
-  </p>
-
-  <button onclick="abrirSite()">
-    ACESSAR XVideos →
-  </button>
-
-  <div class="footer">
-    REDIRECIONAMENTO EXTERNO
-  </div>
-
+  <section id="aviso">
+    <div>
+      <h2>Não foi possível incorporar</h2>
+      <p>
+        O site pode bloquear a exibição dentro desta interface.
+        Use o botão acima para abri-lo diretamente.
+      </p>
+    </div>
+  </section>
 </main>
 
+<footer>ACESSO EXTERNO</footer>
+
 <script>
-function abrirSite() {
-  window.location.href = "https://www.xvideos.com/";
+function abrirExterno() {
+  window.open("https://www.xvideos.com/", "_blank");
 }
 </script>
 
