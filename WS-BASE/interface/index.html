@@ -4,10 +4,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
-<title>Acesso XVideos</title>
+<meta name="theme-color" content="#080b12">
+<title>WS BASE</title>
 
 <style>
+:root {
+  --bg: #080b12;
+  --text: #f8fafc;
+  --muted: #8994a8;
+  --accent: #3984ff;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -15,113 +22,558 @@
 }
 
 body {
-  height: 100dvh;
-  background: #090909;
-  color: white;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 80% 0%, #18345b 0%, transparent 40%),
+    radial-gradient(ellipse at 0% 100%, #14233c 0%, transparent 45%),
+    var(--bg);
+  color: var(--text);
   font-family: Arial, sans-serif;
-  display: flex;
-  flex-direction: column;
+  overflow-x: hidden;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 5vh 6vw;
 }
 
 header {
-  height: 58px;
-  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 16px;
-  background: #171717;
-  border-bottom: 1px solid #303030;
+  margin-bottom: 8vh;
 }
 
-header strong {
-  font-size: 18px;
-}
-
-header button {
-  border: 0;
-  background: #ff9900;
-  color: #111;
-  padding: 9px 13px;
-  border-radius: 8px;
-  font-weight: bold;
-}
-
-#visualizador {
-  flex: 1;
-  position: relative;
-  min-height: 0;
-}
-
-iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-  background: #111;
-}
-
-#aviso {
-  display: none;
-  position: absolute;
-  inset: 0;
-  padding: 30px;
+.brand {
+  display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 15px;
+}
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #3984ff, #1452ba);
+  font-size: 23px;
+  font-weight: 900;
+  box-shadow: 0 8px 30px #2875ff40;
+}
+
+.brand h1 {
+  font-size: 23px;
+  letter-spacing: 3px;
+}
+
+.brand span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
+
+.header-info {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.welcome {
+  margin-bottom: 35px;
+}
+
+.welcome small {
+  color: #65a1ff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.welcome h2 {
+  font-size: clamp(30px, 4vw, 48px);
+  margin-top: 12px;
+  letter-spacing: -1px;
+}
+
+.welcome p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.app-card {
+  min-height: 190px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(145deg, #192437, #101725);
+  border: 2px solid #ffffff0b;
+  border-radius: 19px;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  transition:
+    transform .2s,
+    border-color .2s,
+    background .2s,
+    box-shadow .2s;
+}
+
+.app-card::after {
+  content: "";
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  right: -50px;
+  top: -55px;
+  background: #3984ff12;
+  pointer-events: none;
+}
+
+.app-card:focus {
+  transform: scale(1.07);
+  border-color: #63a0ff;
+  background: linear-gradient(145deg, #263d60, #15243b);
+  box-shadow: 0 0 0 3px #3984ff30, 0 15px 45px #0008;
+  z-index: 2;
+}
+
+.app-icon {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  background: #ffffff0d;
+  font-size: 32px;
+}
+
+.app-name {
+  font-size: 19px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.app-description {
+  font-size: 12px;
+  color: #9eabc0;
+}
+
+.loading,
+.empty,
+.error {
+  grid-column: 1 / -1;
+  padding: 45px;
+  border-radius: 18px;
+  background: #ffffff08;
+  color: var(--muted);
   text-align: center;
-  background: #111;
 }
 
-#aviso h2 {
-  margin-bottom: 12px;
-}
-
-#aviso p {
-  color: #aaa;
-  line-height: 1.5;
+.error {
+  color: #ff9b9b;
 }
 
 footer {
-  padding: 10px;
-  text-align: center;
-  background: #171717;
-  color: #777;
+  margin-top: 7vh;
+  display: flex;
+  justify-content: space-between;
+  color: #69758a;
   font-size: 11px;
+}
+
+footer strong {
+  color: #a8c8ff;
+}
+
+@media(max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media(max-width: 600px) {
+  .app {
+    padding: 25px 18px;
+  }
+
+  header {
+    margin-bottom: 45px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .app-card {
+    min-height: 155px;
+    padding: 17px;
+  }
+
+  .app-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 25px;
+  }
+
+  .app-name {
+    font-size: 16px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <strong>Acesso XVideos</strong>
-  <button onclick="abrirExterno()">Abrir fora ↗</button>
-</header>
+<div class="app">
 
-<main id="visualizador">
-  <iframe
-    id="site"
-    src="https://www.xvideos.com/"
-    allow="autoplay; fullscreen"
-    allowfullscreen>
-  </iframe>
-
-  <section id="aviso">
-    <div>
-      <h2>Não foi possível incorporar</h2>
-      <p>
-        O site pode bloquear a exibição dentro desta interface.
-        Use o botão acima para abri-lo diretamente.
-      </p>
+  <header>
+    <div class="brand">
+      <div class="brand-icon">W</div>
+      <div>
+        <h1>WS BASE</h1>
+        <span>CENTRAL DE APLICATIVOS</span>
+      </div>
     </div>
-  </section>
-</main>
 
-<footer>ACESSO EXTERNO</footer>
+    <div class="header-info">HOME</div>
+  </header>
+
+  <section class="welcome">
+    <small>SEU AMBIENTE</small>
+    <h2>O que vamos acessar?</h2>
+    <p>Selecione uma opção para continuar.</p>
+  </section>
+
+  <main class="grid" id="grid">
+    <div class="loading">
+      Carregando aplicativos...
+    </div>
+  </main>
+
+  <footer>
+    <span>WS BASE <strong>•</strong> Interface inteligente</span>
+    <span id="contador">Carregando...</span>
+  </footer>
+
+</div>
 
 <script>
-function abrirExterno() {
-  window.open("https://www.xvideos.com/", "_blank");
+/* CONFIGURAÇÃO DO REPOSITÓRIO */
+
+const BASE_BOTOES =
+  "https://raw.githubusercontent.com/Welintons/py/main/WS-BASE/BOTOES/";
+
+const CONFIG_URL = BASE_BOTOES + "index.json";
+
+const grid = document.getElementById("grid");
+const contador = document.getElementById("contador");
+
+
+/* CRIAÇÃO DOS CARTÕES */
+
+function criarBotao(dados) {
+  if (
+    !dados ||
+    typeof dados.nome !== "string" ||
+    typeof dados.url !== "string"
+  ) {
+    return null;
+  }
+
+  const botao = document.createElement("button");
+
+  botao.className = "app-card";
+  botao.type = "button";
+
+  const icone = document.createElement("div");
+  icone.className = "app-icon";
+  icone.textContent = dados.icone || "◈";
+
+  const conteudo = document.createElement("div");
+
+  const nome = document.createElement("div");
+  nome.className = "app-name";
+  nome.textContent = dados.nome;
+
+  const descricao = document.createElement("div");
+  descricao.className = "app-description";
+  descricao.textContent =
+    dados.descricao || "Abrir aplicativo";
+
+  conteudo.append(nome, descricao);
+  botao.append(icone, conteudo);
+
+  botao.addEventListener("click", () => {
+    try {
+      const destino = new URL(dados.url);
+
+      if (
+        destino.protocol !== "https:" &&
+        destino.protocol !== "http:"
+      ) {
+        throw new Error("Protocolo não permitido.");
+      }
+
+      window.location.href = destino.href;
+
+    } catch (erro) {
+      console.error("URL inválida:", erro);
+    }
+  });
+
+  return botao;
 }
+
+
+/* MENSAGENS DA INTERFACE */
+
+function mostrarMensagem(mensagem, erro = false) {
+  const elemento = document.createElement("div");
+
+  elemento.className = erro ? "error" : "empty";
+  elemento.textContent = mensagem;
+
+  grid.replaceChildren(elemento);
+}
+
+
+/* BUSCA AUTOMÁTICA DOS JSON */
+
+async function carregarBotoes() {
+  grid.replaceChildren();
+
+  const carregando = document.createElement("div");
+  carregando.className = "loading";
+  carregando.textContent = "Buscando aplicativos...";
+  grid.appendChild(carregando);
+
+  try {
+
+    /* Lê as configurações */
+
+    const configResponse = await fetch(
+      CONFIG_URL + "?t=" + Date.now(),
+      { cache: "no-store" }
+    );
+
+    if (!configResponse.ok) {
+      throw new Error("Não foi possível carregar index.json");
+    }
+
+    const config = await configResponse.json();
+
+    if (
+      !config.repositorio ||
+      !config.pasta
+    ) {
+      throw new Error("Configuração inválida.");
+    }
+
+    /* Consulta os arquivos da pasta no GitHub */
+
+    const api =
+      "https://api.github.com/repos/" +
+      encodeURIComponent(config.repositorio) +
+      "/contents/" +
+      config.pasta
+        .split("/")
+        .map(encodeURIComponent)
+        .join("/");
+
+    const resposta = await fetch(api);
+
+    if (!resposta.ok) {
+      throw new Error(
+        "Não foi possível consultar a pasta BOTOES."
+      );
+    }
+
+    const arquivos = await resposta.json();
+
+    if (!Array.isArray(arquivos)) {
+      throw new Error("Resposta inválida do GitHub.");
+    }
+
+    /* Descobre todos os JSON, exceto index.json */
+
+    const ignorar = [
+      "index.json",
+      ...(Array.isArray(config.ignorar)
+        ? config.ignorar
+        : [])
+    ];
+
+    const jsons = arquivos.filter(arquivo =>
+      arquivo.type === "file" &&
+      arquivo.name.toLowerCase().endsWith(".json") &&
+      !ignorar.includes(arquivo.name)
+    );
+
+    /* Carrega os arquivos encontrados */
+
+    const resultados = await Promise.allSettled(
+      jsons.map(async arquivo => {
+
+        const response = await fetch(
+          arquivo.download_url,
+          { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+          throw new Error(
+            "Erro ao carregar " + arquivo.name
+          );
+        }
+
+        return await response.json();
+
+      })
+    );
+
+    grid.replaceChildren();
+
+    let quantidade = 0;
+
+    resultados.forEach(resultado => {
+
+      if (resultado.status !== "fulfilled") {
+        console.warn(resultado.reason);
+        return;
+      }
+
+      const botao = criarBotao(resultado.value);
+
+      if (botao) {
+        grid.appendChild(botao);
+        quantidade++;
+      }
+
+    });
+
+    if (quantidade === 0) {
+      mostrarMensagem("Nenhum aplicativo encontrado.");
+    }
+
+    contador.textContent =
+      quantidade + " aplicativos";
+
+    /* Foco inicial para o controle remoto */
+
+    const primeiro = grid.querySelector(".app-card");
+
+    if (primeiro) {
+      primeiro.focus();
+    }
+
+  } catch (erro) {
+
+    console.error("Erro:", erro);
+
+    mostrarMensagem(
+      "Não foi possível carregar os aplicativos. Verifique sua conexão.",
+      true
+    );
+
+    contador.textContent = "Erro de conexão";
+  }
+}
+
+
+/* NAVEGAÇÃO PELO CONTROLE REMOTO */
+
+document.addEventListener("keydown", evento => {
+
+  const teclas = [
+    "ArrowUp",
+    "ArrowDown",
+    "ArrowLeft",
+    "ArrowRight"
+  ];
+
+  if (!teclas.includes(evento.key)) return;
+
+  const atual = document.activeElement;
+
+  if (
+    !atual ||
+    !atual.classList.contains("app-card")
+  ) return;
+
+  const botoes = [
+    ...grid.querySelectorAll(".app-card")
+  ];
+
+  const atualRect = atual.getBoundingClientRect();
+
+  let melhor = null;
+  let menorDistancia = Infinity;
+
+  botoes.forEach(botao => {
+
+    if (botao === atual) return;
+
+    const rect = botao.getBoundingClientRect();
+
+    const dx =
+      rect.left + rect.width / 2 -
+      (atualRect.left + atualRect.width / 2);
+
+    const dy =
+      rect.top + rect.height / 2 -
+      (atualRect.top + atualRect.height / 2);
+
+    let valido = false;
+
+    if (evento.key === "ArrowRight") valido = dx > 5;
+    if (evento.key === "ArrowLeft") valido = dx < -5;
+    if (evento.key === "ArrowDown") valido = dy > 5;
+    if (evento.key === "ArrowUp") valido = dy < -5;
+
+    if (!valido) return;
+
+    const distancia =
+      Math.sqrt(dx * dx + dy * dy) +
+      (
+        evento.key === "ArrowLeft" ||
+        evento.key === "ArrowRight"
+          ? Math.abs(dy) * 1.4
+          : Math.abs(dx) * 1.4
+      );
+
+    if (distancia < menorDistancia) {
+      menorDistancia = distancia;
+      melhor = botao;
+    }
+
+  });
+
+  if (melhor) {
+    evento.preventDefault();
+    melhor.focus();
+  }
+
+});
+
+
+/* INICIALIZAÇÃO */
+
+carregarBotoes();
+
 </script>
 
 </body>
