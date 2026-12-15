@@ -2,579 +2,603 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080b12">
-<title>WS BASE</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d16">
+  <title>WS BASE</title>
 
-<style>
-:root {
-  --bg: #080b12;
-  --text: #f8fafc;
-  --muted: #8994a8;
-  --accent: #3984ff;
-}
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-hover: #192438;
+      --text: #f4f7fc;
+      --muted: #8995a8;
+      --accent: #65a7ff;
+      --border: rgba(255,255,255,.08);
+    }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-body {
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 80% 0%, #18345b 0%, transparent 40%),
-    radial-gradient(ellipse at 0% 100%, #14233c 0%, transparent 45%),
-    var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-  overflow-x: hidden;
-}
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% -20%, rgba(48,94,160,.20), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      overflow-x: hidden;
+    }
 
-.app {
-  min-height: 100vh;
-  padding: 5vh 6vw;
-}
+    .page {
+      width: min(1440px, 100%);
+      min-height: 100vh;
+      margin: auto;
+      padding: 42px 5vw 28px;
+      display: flex;
+      flex-direction: column;
+    }
 
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 8vh;
-}
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 65px;
+    }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
 
-.brand-icon {
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  border-radius: 15px;
-  background: linear-gradient(135deg, #3984ff, #1452ba);
-  font-size: 23px;
-  font-weight: 900;
-  box-shadow: 0 8px 30px #2875ff40;
-}
+    .brand-mark {
+      width: 43px;
+      height: 43px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #3988ed, #2455a7);
+      color: white;
+      font-size: 19px;
+      font-weight: 800;
+      box-shadow: 0 6px 24px rgba(44,119,218,.25);
+    }
 
-.brand h1 {
-  font-size: 23px;
-  letter-spacing: 3px;
-}
+    .brand-name {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
 
-.brand span {
-  display: block;
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 2px;
-  margin-top: 5px;
-}
+    .brand-subtitle {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
 
-.header-info {
-  color: var(--muted);
-  font-size: 13px;
-}
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 13px;
+    }
 
-.welcome {
-  margin-bottom: 35px;
-}
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #48cb91;
+      box-shadow: 0 0 12px rgba(72,203,145,.5);
+    }
 
-.welcome small {
-  color: #65a1ff;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 3px;
-}
+    main {
+      flex: 1;
+    }
 
-.welcome h2 {
-  font-size: clamp(30px, 4vw, 48px);
-  margin-top: 12px;
-  letter-spacing: -1px;
-}
+    .intro {
+      margin-bottom: 35px;
+    }
 
-.welcome p {
-  margin-top: 10px;
-  color: var(--muted);
-  font-size: 15px;
-}
+    .intro h1 {
+      font-size: clamp(29px, 4vw, 43px);
+      font-weight: 750;
+      letter-spacing: -1.5px;
+    }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 22px;
-}
+    .intro p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 16px;
+    }
 
-.app-card {
-  min-height: 190px;
-  padding: 24px;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: linear-gradient(145deg, #192437, #101725);
-  border: 2px solid #ffffff0b;
-  border-radius: 19px;
-  color: white;
-  text-align: left;
-  cursor: pointer;
-  outline: none;
-  transition:
-    transform .2s,
-    border-color .2s,
-    background .2s,
-    box-shadow .2s;
-}
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 20px;
+    }
 
-.app-card::after {
-  content: "";
-  position: absolute;
-  width: 130px;
-  height: 130px;
-  border-radius: 50%;
-  right: -50px;
-  top: -55px;
-  background: #3984ff12;
-  pointer-events: none;
-}
+    .app-card {
+      min-height: 205px;
+      padding: 24px 18px;
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      background: linear-gradient(145deg, #151f30, #101725);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      transition:
+        transform .18s ease,
+        background .18s ease,
+        border-color .18s ease,
+        box-shadow .18s ease;
+    }
 
-.app-card:focus {
-  transform: scale(1.07);
-  border-color: #63a0ff;
-  background: linear-gradient(145deg, #263d60, #15243b);
-  box-shadow: 0 0 0 3px #3984ff30, 0 15px 45px #0008;
-  z-index: 2;
-}
+    .app-card:hover,
+    .app-card:focus-visible,
+    .app-card.selected {
+      outline: none;
+      transform: translateY(-5px) scale(1.025);
+      border-color: var(--accent);
+      background: linear-gradient(145deg, #1c2d47, #142139);
+      box-shadow: 0 12px 35px rgba(0,0,0,.28),
+                  0 0 0 2px rgba(101,167,255,.16);
+    }
 
-.app-icon {
-  width: 65px;
-  height: 65px;
-  display: grid;
-  place-items: center;
-  border-radius: 17px;
-  background: #ffffff0d;
-  font-size: 32px;
-}
+    .app-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 17px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,.07);
+      font-size: 34px;
+      line-height: 1;
+    }
 
-.app-name {
-  font-size: 19px;
-  font-weight: bold;
-  margin-bottom: 7px;
-}
+    .app-info {
+      width: 100%;
+      margin-top: 22px;
+    }
 
-.app-description {
-  font-size: 12px;
-  color: #9eabc0;
-}
+    .app-name {
+      font-size: 18px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
 
-.loading,
-.empty,
-.error {
-  grid-column: 1 / -1;
-  padding: 45px;
-  border-radius: 18px;
-  background: #ffffff08;
-  color: var(--muted);
-  text-align: center;
-}
+    .app-description {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
 
-.error {
-  color: #ff9b9b;
-}
+    .message {
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px 15px;
+    }
 
-footer {
-  margin-top: 7vh;
-  display: flex;
-  justify-content: space-between;
-  color: #69758a;
-  font-size: 11px;
-}
+    .message-icon {
+      font-size: 42px;
+      margin-bottom: 17px;
+    }
 
-footer strong {
-  color: #a8c8ff;
-}
+    .message h2 {
+      font-size: 21px;
+      margin-bottom: 9px;
+    }
 
-@media(max-width: 900px) {
-  .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
+    .message p {
+      max-width: 440px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+    }
 
-@media(max-width: 600px) {
-  .app {
-    padding: 25px 18px;
-  }
+    .retry-button {
+      margin-top: 22px;
+      padding: 13px 25px;
+      border: 0;
+      border-radius: 10px;
+      background: #2878d8;
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
-  header {
-    margin-bottom: 45px;
-  }
+    .retry-button:focus-visible {
+      outline: 3px solid white;
+      outline-offset: 4px;
+    }
 
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px;
-  }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-top: 55px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: #657187;
+      font-size: 12px;
+    }
 
-  .app-card {
-    min-height: 155px;
-    padding: 17px;
-  }
+    .hidden {
+      display: none !important;
+    }
 
-  .app-icon {
-    width: 52px;
-    height: 52px;
-    font-size: 25px;
-  }
+    @media (min-width: 1200px) {
+      .apps-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
 
-  .app-name {
-    font-size: 16px;
-  }
-}
-</style>
+    @media (max-width: 700px) {
+      .page {
+        padding: 25px 20px;
+      }
+
+      header {
+        margin-bottom: 45px;
+      }
+
+      .apps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+      }
+
+      .app-card {
+        min-height: 180px;
+        padding: 17px;
+      }
+
+      .app-icon {
+        width: 53px;
+        height: 53px;
+        font-size: 29px;
+      }
+
+      .app-name {
+        font-size: 16px;
+      }
+
+      footer {
+        margin-top: 35px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .apps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <div class="page">
 
-<div class="app">
-
-  <header>
-    <div class="brand">
-      <div class="brand-icon">W</div>
-      <div>
-        <h1>WS BASE</h1>
-        <span>CENTRAL DE APLICATIVOS</span>
+    <header>
+      <div class="brand">
+        <div class="brand-mark">WS</div>
+        <div>
+          <div class="brand-name">WS BASE</div>
+          <div class="brand-subtitle">Central de aplicativos</div>
+        </div>
       </div>
-    </div>
 
-    <div class="header-info">HOME</div>
-  </header>
+      <div class="status">
+        <span class="status-dot"></span>
+        <span id="statusText">Preparando...</span>
+      </div>
+    </header>
 
-  <section class="welcome">
-    <small>SEU AMBIENTE</small>
-    <h2>O que vamos acessar?</h2>
-    <p>Selecione uma opção para continuar.</p>
-  </section>
+    <main>
+      <section class="intro">
+        <h1>O que vamos acessar?</h1>
+        <p>Escolha um aplicativo para continuar.</p>
+      </section>
 
-  <main class="grid" id="grid">
-    <div class="loading">
-      Carregando aplicativos...
-    </div>
-  </main>
+      <section id="appsGrid" class="apps-grid"></section>
 
-  <footer>
-    <span>WS BASE <strong>•</strong> Interface inteligente</span>
-    <span id="contador">Carregando...</span>
-  </footer>
+      <section id="loadingMessage" class="message">
+        <div class="message-icon">◌</div>
+        <h2>Carregando aplicativos</h2>
+        <p>Aguarde um instante.</p>
+      </section>
 
-</div>
+      <section id="emptyMessage" class="message hidden">
+        <div class="message-icon">📦</div>
+        <h2>Nenhum aplicativo disponível</h2>
+        <p>Os aplicativos adicionados aparecerão aqui.</p>
+      </section>
 
-<script>
-/* CONFIGURAÇÃO DO REPOSITÓRIO */
+      <section id="errorMessage" class="message hidden">
+        <div class="message-icon">⚠️</div>
+        <h2>Não foi possível carregar</h2>
+        <p>Verifique sua conexão e tente novamente.</p>
+        <button class="retry-button" id="retryButton" type="button">
+          Tentar novamente
+        </button>
+      </section>
+    </main>
 
-const BASE_BOTOES =
-  "https://raw.githubusercontent.com/Welintons/py/main/WS-BASE/BOTOES/";
+    <footer>
+      <span>WS BASE</span>
+      <span>Use as setas e pressione OK para abrir</span>
+    </footer>
 
-const CONFIG_URL = BASE_BOTOES + "index.json";
+  </div>
 
-const grid = document.getElementById("grid");
-const contador = document.getElementById("contador");
+  <script>
+    (() => {
+      "use strict";
 
+      const REPOSITORY = "Welintons/py";
+      const BRANCH = "main";
+      const BUTTONS_FOLDER = "BOTOES";
 
-/* CRIAÇÃO DOS CARTÕES */
+      const API_URL =
+        `https://api.github.com/repos/${REPOSITORY}/contents/${BUTTONS_FOLDER}?ref=${BRANCH}`;
 
-function criarBotao(dados) {
-  if (
-    !dados ||
-    typeof dados.nome !== "string" ||
-    typeof dados.url !== "string"
-  ) {
-    return null;
-  }
+      const RAW_BASE =
+        `https://raw.githubusercontent.com/${REPOSITORY}/${BRANCH}/${BUTTONS_FOLDER}/`;
 
-  const botao = document.createElement("button");
+      const grid = document.getElementById("appsGrid");
+      const loading = document.getElementById("loadingMessage");
+      const empty = document.getElementById("emptyMessage");
+      const error = document.getElementById("errorMessage");
+      const statusText = document.getElementById("statusText");
+      const retryButton = document.getElementById("retryButton");
 
-  botao.className = "app-card";
-  botao.type = "button";
+      let cards = [];
 
-  const icone = document.createElement("div");
-  icone.className = "app-icon";
-  icone.textContent = dados.icone || "◈";
+      function showState(state) {
+        loading.classList.toggle("hidden", state !== "loading");
+        empty.classList.toggle("hidden", state !== "empty");
+        error.classList.toggle("hidden", state !== "error");
+        grid.classList.toggle("hidden", state !== "success");
 
-  const conteudo = document.createElement("div");
-
-  const nome = document.createElement("div");
-  nome.className = "app-name";
-  nome.textContent = dados.nome;
-
-  const descricao = document.createElement("div");
-  descricao.className = "app-description";
-  descricao.textContent =
-    dados.descricao || "Abrir aplicativo";
-
-  conteudo.append(nome, descricao);
-  botao.append(icone, conteudo);
-
-  botao.addEventListener("click", () => {
-    try {
-      const destino = new URL(dados.url);
-
-      if (
-        destino.protocol !== "https:" &&
-        destino.protocol !== "http:"
-      ) {
-        throw new Error("Protocolo não permitido.");
+        if (state === "loading") {
+          statusText.textContent = "Carregando";
+        } else if (state === "success") {
+          statusText.textContent = `${cards.length} aplicativo(s)`;
+        } else {
+          statusText.textContent = "Indisponível";
+        }
       }
 
-      window.location.href = destino.href;
+      function validUrl(value) {
+        try {
+          const url = new URL(value);
+          return url.protocol === "https:" || url.protocol === "http:";
+        } catch {
+          return false;
+        }
+      }
 
-    } catch (erro) {
-      console.error("URL inválida:", erro);
-    }
-  });
-
-  return botao;
-}
-
-
-/* MENSAGENS DA INTERFACE */
-
-function mostrarMensagem(mensagem, erro = false) {
-  const elemento = document.createElement("div");
-
-  elemento.className = erro ? "error" : "empty";
-  elemento.textContent = mensagem;
-
-  grid.replaceChildren(elemento);
-}
-
-
-/* BUSCA AUTOMÁTICA DOS JSON */
-
-async function carregarBotoes() {
-  grid.replaceChildren();
-
-  const carregando = document.createElement("div");
-  carregando.className = "loading";
-  carregando.textContent = "Buscando aplicativos...";
-  grid.appendChild(carregando);
-
-  try {
-
-    /* Lê as configurações */
-
-    const configResponse = await fetch(
-      CONFIG_URL + "?t=" + Date.now(),
-      { cache: "no-store" }
-    );
-
-    if (!configResponse.ok) {
-      throw new Error("Não foi possível carregar index.json");
-    }
-
-    const config = await configResponse.json();
-
-    if (
-      !config.repositorio ||
-      !config.pasta
-    ) {
-      throw new Error("Configuração inválida.");
-    }
-
-    /* Consulta os arquivos da pasta no GitHub */
-
-    const api =
-      "https://api.github.com/repos/" +
-      encodeURIComponent(config.repositorio) +
-      "/contents/" +
-      config.pasta
-        .split("/")
-        .map(encodeURIComponent)
-        .join("/");
-
-    const resposta = await fetch(api);
-
-    if (!resposta.ok) {
-      throw new Error(
-        "Não foi possível consultar a pasta BOTOES."
-      );
-    }
-
-    const arquivos = await resposta.json();
-
-    if (!Array.isArray(arquivos)) {
-      throw new Error("Resposta inválida do GitHub.");
-    }
-
-    /* Descobre todos os JSON, exceto index.json */
-
-    const ignorar = [
-      "index.json",
-      ...(Array.isArray(config.ignorar)
-        ? config.ignorar
-        : [])
-    ];
-
-    const jsons = arquivos.filter(arquivo =>
-      arquivo.type === "file" &&
-      arquivo.name.toLowerCase().endsWith(".json") &&
-      !ignorar.includes(arquivo.name)
-    );
-
-    /* Carrega os arquivos encontrados */
-
-    const resultados = await Promise.allSettled(
-      jsons.map(async arquivo => {
-
+      async function fetchJsonFile(file) {
         const response = await fetch(
-          arquivo.download_url,
+          RAW_BASE + encodeURIComponent(file.name),
           { cache: "no-store" }
         );
 
         if (!response.ok) {
-          throw new Error(
-            "Erro ao carregar " + arquivo.name
-          );
+          throw new Error("Não foi possível abrir um aplicativo.");
         }
 
         return await response.json();
-
-      })
-    );
-
-    grid.replaceChildren();
-
-    let quantidade = 0;
-
-    resultados.forEach(resultado => {
-
-      if (resultado.status !== "fulfilled") {
-        console.warn(resultado.reason);
-        return;
       }
 
-      const botao = criarBotao(resultado.value);
+      function createCard(app) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "app-card";
+        button.setAttribute("aria-label", `Abrir ${app.nome}`);
 
-      if (botao) {
-        grid.appendChild(botao);
-        quantidade++;
+        const icon = document.createElement("div");
+        icon.className = "app-icon";
+        icon.textContent = app.icone || "📱";
+
+        const info = document.createElement("div");
+        info.className = "app-info";
+
+        const name = document.createElement("div");
+        name.className = "app-name";
+        name.textContent = app.nome;
+
+        const description = document.createElement("div");
+        description.className = "app-description";
+        description.textContent = app.descricao || "";
+
+        info.append(name, description);
+        button.append(icon, info);
+
+        button.addEventListener("click", () => {
+          if (validUrl(app.url)) {
+            window.location.href = app.url;
+          }
+        });
+
+        grid.appendChild(button);
+        cards.push(button);
       }
 
-    });
+      async function loadApps() {
+        showState("loading");
+        grid.replaceChildren();
+        cards = [];
 
-    if (quantidade === 0) {
-      mostrarMensagem("Nenhum aplicativo encontrado.");
-    }
+        try {
+          const response = await fetch(API_URL, {
+            headers: {
+              "Accept": "application/vnd.github+json"
+            },
+            cache: "no-store"
+          });
 
-    contador.textContent =
-      quantidade + " aplicativos";
+          if (!response.ok) {
+            throw new Error("Não foi possível acessar os aplicativos.");
+          }
 
-    /* Foco inicial para o controle remoto */
+          const files = await response.json();
 
-    const primeiro = grid.querySelector(".app-card");
+          if (!Array.isArray(files)) {
+            throw new Error("Não foi possível encontrar os aplicativos.");
+          }
 
-    if (primeiro) {
-      primeiro.focus();
-    }
+          const jsonFiles = files.filter(file =>
+            file.type === "file" &&
+            file.name.toLowerCase().endsWith(".json") &&
+            file.name.toLowerCase() !== "index.json"
+          );
 
-  } catch (erro) {
+          const results = await Promise.allSettled(
+            jsonFiles.map(fetchJsonFile)
+          );
 
-    console.error("Erro:", erro);
+          const apps = results
+            .filter(result => result.status === "fulfilled")
+            .map(result => result.value)
+            .filter(app =>
+              app &&
+              typeof app.nome === "string" &&
+              app.nome.trim() &&
+              typeof app.url === "string" &&
+              validUrl(app.url)
+            )
+            .sort((a, b) =>
+              a.nome.localeCompare(b.nome, "pt-BR")
+            );
 
-    mostrarMensagem(
-      "Não foi possível carregar os aplicativos. Verifique sua conexão.",
-      true
-    );
+          apps.forEach(createCard);
 
-    contador.textContent = "Erro de conexão";
-  }
-}
+          if (cards.length === 0) {
+            showState("empty");
+            return;
+          }
 
+          showState("success");
 
-/* NAVEGAÇÃO PELO CONTROLE REMOTO */
+          requestAnimationFrame(() => {
+            if (cards[0]) {
+              cards[0].focus();
+            }
+          });
 
-document.addEventListener("keydown", evento => {
+        } catch (err) {
+          console.error(err);
+          showState("error");
+        }
+      }
 
-  const teclas = [
-    "ArrowUp",
-    "ArrowDown",
-    "ArrowLeft",
-    "ArrowRight"
-  ];
+      function navigate(direction) {
+        const focused = document.activeElement;
+        const current = cards.indexOf(focused);
 
-  if (!teclas.includes(evento.key)) return;
+        if (current === -1) {
+          if (cards[0]) cards[0].focus();
+          return;
+        }
 
-  const atual = document.activeElement;
+        const currentRect = focused.getBoundingClientRect();
+        const currentX = currentRect.left + currentRect.width / 2;
+        const currentY = currentRect.top + currentRect.height / 2;
 
-  if (
-    !atual ||
-    !atual.classList.contains("app-card")
-  ) return;
+        let bestCard = null;
+        let bestScore = Infinity;
 
-  const botoes = [
-    ...grid.querySelectorAll(".app-card")
-  ];
+        cards.forEach(card => {
+          if (card === focused) return;
 
-  const atualRect = atual.getBoundingClientRect();
+          const rect = card.getBoundingClientRect();
+          const x = rect.left + rect.width / 2;
+          const y = rect.top + rect.height / 2;
 
-  let melhor = null;
-  let menorDistancia = Infinity;
+          const dx = x - currentX;
+          const dy = y - currentY;
 
-  botoes.forEach(botao => {
+          let primary;
+          let secondary;
 
-    if (botao === atual) return;
+          if (direction === "right" && dx > 0) {
+            primary = dx;
+            secondary = Math.abs(dy);
+          } else if (direction === "left" && dx < 0) {
+            primary = -dx;
+            secondary = Math.abs(dy);
+          } else if (direction === "down" && dy > 0) {
+            primary = dy;
+            secondary = Math.abs(dx);
+          } else if (direction === "up" && dy < 0) {
+            primary = -dy;
+            secondary = Math.abs(dx);
+          } else {
+            return;
+          }
 
-    const rect = botao.getBoundingClientRect();
+          const score = primary + secondary * 2.2;
 
-    const dx =
-      rect.left + rect.width / 2 -
-      (atualRect.left + atualRect.width / 2);
+          if (score < bestScore) {
+            bestScore = score;
+            bestCard = card;
+          }
+        });
 
-    const dy =
-      rect.top + rect.height / 2 -
-      (atualRect.top + atualRect.height / 2);
+        if (bestCard) {
+          bestCard.focus();
+        }
+      }
 
-    let valido = false;
+      document.addEventListener("keydown", event => {
+        const keys = {
+          ArrowRight: "right",
+          ArrowLeft: "left",
+          ArrowDown: "down",
+          ArrowUp: "up"
+        };
 
-    if (evento.key === "ArrowRight") valido = dx > 5;
-    if (evento.key === "ArrowLeft") valido = dx < -5;
-    if (evento.key === "ArrowDown") valido = dy > 5;
-    if (evento.key === "ArrowUp") valido = dy < -5;
+        const direction = keys[event.key];
 
-    if (!valido) return;
+        if (direction) {
+          event.preventDefault();
+          navigate(direction);
+          return;
+        }
 
-    const distancia =
-      Math.sqrt(dx * dx + dy * dy) +
-      (
-        evento.key === "ArrowLeft" ||
-        evento.key === "ArrowRight"
-          ? Math.abs(dy) * 1.4
-          : Math.abs(dx) * 1.4
-      );
+        if (event.key === "Enter" || event.key === " ") {
+          if (document.activeElement.classList.contains("app-card")) {
+            event.preventDefault();
+            document.activeElement.click();
+          }
+        }
+      });
 
-    if (distancia < menorDistancia) {
-      menorDistancia = distancia;
-      melhor = botao;
-    }
+      retryButton.addEventListener("click", loadApps);
 
-  });
-
-  if (melhor) {
-    evento.preventDefault();
-    melhor.focus();
-  }
-
-});
-
-
-/* INICIALIZAÇÃO */
-
-carregarBotoes();
-
-</script>
-
+      loadApps();
+    })();
+  </script>
 </body>
 </html>
