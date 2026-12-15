@@ -1,0 +1,10 @@
+
+{
+  "modo": "automatico",
+  "origem": "github",
+  "repositorio": "Welintons/py",
+  "pasta": "WS-BASE/BOTOES",
+  "ignorar": [
+    "index.json"
+  ]
+}
